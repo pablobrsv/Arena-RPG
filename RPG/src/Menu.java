@@ -33,6 +33,7 @@ public class Menu {
                     System.out.println("2 - Arqueiro");
                     System.out.println("3 - Bárbaro");
                     System.out.println("4 - Xama");
+                    System.out.println("5 - Mago");
 
                     int classe = entrada.nextInt();
                     entrada.nextLine();
@@ -100,8 +101,9 @@ public class Menu {
                             novo = new Barbaro(nome, nivel, furia);
                             break;
 
-                            case 4: 
-                             System.out.print("Espírito (1 a 10): ");
+                        // Xamã
+                        case 4:
+                            System.out.print("Espírito (1 a 10): ");
                             int espirito = entrada.nextInt();
 
                             if (espirito < 1 || espirito > 10) {
@@ -109,7 +111,20 @@ public class Menu {
                                 break;
                             }
 
-                            novo = new Barbaro(nome, nivel, espirito);
+                            novo = new Xama(nome, nivel, espirito);
+                            break;
+
+                        // Mago
+                        case 5:
+                            System.out.print("Arcano (1 a 10): ");
+                            int arcano = entrada.nextInt();
+
+                            if (arcano < 1 || arcano > 10) {
+                                System.out.println("Atributo inválido.");
+                                break;
+                            }
+
+                            novo = new Mago(nome, nivel, arcano);
                             break;
                         default:
 
@@ -149,15 +164,32 @@ public class Menu {
                     System.out.print("Nome do atacante: ");
                     String atacante = entrada.nextLine();
 
-                    System.out.print("Nome do alvo: ");
-                    String alvo = entrada.nextLine();
+                    int indiceAtacante = arena.buscar(atacante);
+                    if (indiceAtacante != -1 && arena.getPersonagem(indiceAtacante) instanceof Mago) {
+                        System.out.println("Escolha uma habilidade:");
+                        System.out.println("1 - Chama Arcana");
+                        System.out.println("2 - Égide Etérea");
+                        System.out.println("3 - Pulso de Força");
+                        int habilidade = entrada.nextInt();
+                        entrada.nextLine();
 
-                    arena.atacar(atacante, alvo);
+                        if (habilidade == 2) {
+                            arena.usarHabilidade(atacante, null, habilidade);
+                        } else {
+                            System.out.print("Nome do alvo: ");
+                            String alvo = entrada.nextLine();
+                            arena.usarHabilidade(atacante, alvo, habilidade);
+                        }
+                    } else {
+                        System.out.print("Nome do alvo: ");
+                        String alvo = entrada.nextLine();
+                        arena.atacar(atacante, alvo);
+                    }
                     break;
 
                 case 5:
 
-                    arena.relatorio();
+                    RelatorioBatalha.gerar(arena);
                     break;
 
                 case 0:

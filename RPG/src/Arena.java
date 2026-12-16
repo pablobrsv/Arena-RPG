@@ -125,6 +125,75 @@ public class Arena {
         System.out.println("O inimigo chora sua derrota em sangue.");
     }
 
+    public void usarHabilidade(String nomeAtacante, String nomeAlvo, int habilidade) {
+        int indiceAtacante = buscar(nomeAtacante);
+
+        if (indiceAtacante == -1) {
+            System.out.println("Personagem não encontrado.");
+            return;
+        }
+
+        Personagem personagemAtacante = lugares[indiceAtacante];
+        if (!(personagemAtacante instanceof Mago)) {
+            System.out.println("Somente o Mago pode usar essas habilidades!");
+            return;
+        }
+
+        Mago mago = (Mago) personagemAtacante;
+        if (mago.getVida() <= 0) {
+            System.out.println("Derrota do atacante!");
+            return;
+        }
+
+        if (mago.isCongelado()) {
+            System.out.println(mago.getNome() + " está congelado e perdeu seu turno!");
+            mago.descongelar();
+            return;
+        }
+
+        if (habilidade == 2) {
+            mago.ativarEgide();
+            return;
+        }
+
+        int indiceAlvo = buscar(nomeAlvo);
+        if (indiceAlvo == -1) {
+            System.out.println("Personagem não encontrado.");
+            return;
+        }
+
+        if (indiceAtacante == indiceAlvo) {
+            System.out.println("Não se mate e lute pela vitória!");
+            return;
+        }
+
+        Personagem alvo = lugares[indiceAlvo];
+        if (alvo.getVida() <= 0) {
+            System.out.println("Alvo derrotado!");
+            return;
+        }
+
+        int vidaAntes = alvo.getVida();
+        if (habilidade == 1) {
+            alvo.receberDano(mago.calcularDanoChama(),
+                    mago.calcularPenetracaoDefesa(alvo.getDefesa()));
+        } else if (habilidade == 3) {
+            alvo.receberDano(mago.calcularDanoPulso());
+            if (alvo.getVida() > 0) {
+                alvo.congelar();
+                System.out.println(alvo.getNome() + " foi atingido pelo pulso e perderá o próximo turno!");
+            }
+        } else {
+            System.out.println("Habilidade inválida.");
+            return;
+        }
+
+        int danoReal = vidaAntes - alvo.getVida();
+        DanoTotal += danoReal;
+        System.out.println(mago.getNome() + " atinge " + alvo.getNome());
+        System.out.println("Esse ataque custou " + danoReal + " de vida!!");
+    }
+
     // Impressão de informações
     public void relatorio() {
 

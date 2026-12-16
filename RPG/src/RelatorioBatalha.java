@@ -1,6 +1,4 @@
 
-package personagem;
-
 public class RelatorioBatalha {
 
     public static void gerar(Arena arena) {
@@ -9,6 +7,7 @@ public class RelatorioBatalha {
         int barbarosDerrotados = 0;
         int arqueirosDerrotados = 0;
         int xamasDerrotados = 0;
+        int magosDerrotados = 0;
 
         for (int i = 0; i < 10; i++) {
 
@@ -26,6 +25,9 @@ public class RelatorioBatalha {
 
                 } else if (p instanceof Xama) {
                     xamasDerrotados++;
+
+                } else if (p instanceof Mago) {
+                    magosDerrotados++;
                 }
             }
         }
@@ -33,7 +35,8 @@ public class RelatorioBatalha {
         int totalDerrotados = guerreirosDerrotados
                 + barbarosDerrotados
                 + arqueirosDerrotados
-                + xamasDerrotados;
+                + xamasDerrotados
+                + magosDerrotados;
 
         System.out.println("\n================================");
         System.out.println("       HISTORICO DA ARENA");
@@ -45,6 +48,7 @@ public class RelatorioBatalha {
         System.out.println("Barbaros: " + barbarosDerrotados);
         System.out.println("Arqueiros: " + arqueirosDerrotados);
         System.out.println("Xamas: " + xamasDerrotados);
+        System.out.println("Magos: " + magosDerrotados);
 
         System.out.println("--------------------------------");
         System.out.println("SACRIFICIOS DA ARENA: " + totalDerrotados);

@@ -52,12 +52,17 @@ public class Personagem {
 
     // Aplica o dano descontando a defesa
     public void receberDano(int dano) {
-        
-    int danoReal = dano - defesa;
+        receberDano(dano, 0);
+    }
+
+    // Aplica o dano ignorando a quantidade de defesa indicada
+    public void receberDano(int dano, int penetracaoDefesa) {
+        int defesaEfetiva = defesa - Math.max(0, penetracaoDefesa);
+        int danoReal = dano - Math.max(0, defesaEfetiva);
 
         // Impede o valor do dano ser negativo
         if (danoReal < 0) {
-        danoReal = 0;
+            danoReal = 0;
         }
         vida -= danoReal;
 
